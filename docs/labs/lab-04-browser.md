@@ -146,6 +146,8 @@ WEB-77：密码管理器填充后无法登录
    ```bash
    npm install
    npx playwright install chromium
+   mkdir -p evidence/tests evidence/browser
+   set -o pipefail
    ```
 
 2. **编写失败回归。** 新建 `tests/login.spec.js`，通过 `page.goto()`、`fill()` 和 `expect()` 重现 Issue。监听 `pageerror` 并保存错误数组，最后断言为空。
@@ -155,7 +157,7 @@ WEB-77：密码管理器填充后无法登录
    npx playwright test --reporter=line | tee evidence/tests/red.txt
    ```
 
-   `tee` 不会改变退出码的显示内容；在脚本或 CI 中还需保留 Playwright 自身的真实退出码。失败 artifact 默认在 `test-results/` 下，将本次相关文件复制到 `evidence/browser/`，不要事后伪造。
+   Red 运行预期返回非零。`set -o pipefail` 可防止 `tee` 把 Playwright 的失败退出码覆盖为 0；仍需在日志中单独记录真实退出码。失败 artifact 默认在 `test-results/` 下，将本次相关文件复制到 `evidence/browser/`，不要事后伪造。
 4. **定位事件链。** 对比 `keyup` 与 `input` 的触发条件，说明为什么手工逐键输入可能掩盖缺陷。
 5. **最小修复并复验：**
 

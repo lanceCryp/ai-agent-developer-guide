@@ -340,7 +340,7 @@ def main():
     args = parser.parse_args()
     try:
         report = compare(load_json(args.before), load_json(args.after))
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"contract-guard: {error}", file=sys.stderr)
         return 2
 
