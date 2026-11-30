@@ -1,0 +1,45 @@
+:root {
+  --vp-c-brand-1: #5151c9;
+  --vp-c-brand-2: #6464dc;
+  --vp-c-brand-3: #7b7be8;
+  --vp-c-brand-soft: rgba(91, 91, 214, 0.14);
+  --vp-font-family-base: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #a5a5ff;
+  --vp-c-brand-2: #8f8ff2;
+  --vp-c-brand-3: #7474dc;
+  --vp-c-brand-soft: rgba(165, 165, 255, 0.14);
+}
+
+.VPHome .VPHero .name,
+.VPHome .VPHero .text {
+  max-width: 760px;
+}
+
+.VPHome .VPHero .name {
+  background: linear-gradient(120deg, #4545b8 10%, #8b5cf6 55%, #0f9f8f 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .VPHome .VPHero .name {
+  background: linear-gradient(120deg, #b7b7ff 10%, #c4b5fd 55%, #5eead4 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.VPHome .VPFeature {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc table {
+  font-size: 0.92em;
+}
+
+.vp-doc li + li {
+  margin-top: 0.35em;
+}

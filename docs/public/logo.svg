@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">AI Agent 高效开发实战</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5151c9"/><stop offset="1" stop-color="#0f9f8f"/></linearGradient></defs>
+  <rect width="96" height="96" rx="24" fill="url(#g)"/>
+  <path d="M23 65 39 27h9l16 38H53l-3-9H38l-3 9H23Zm19-19h5l-2.5-8-2.5 8Z" fill="white"/>
+  <path d="m61 59 7 7 13-18" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "name": "ai-agent-developer-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面向程序员的 AI Agent 高效开发实战教程",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "test": "node --test examples/issue-to-pr/test/*.test.mjs",
+    "check": "pnpm test && pnpm build"
+  },
+  "keywords": ["ai-agent", "coding-agent", "tutorial", "mcp"],
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21"
+  }
+}

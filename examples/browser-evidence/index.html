@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>重复提交：浏览器证据练习</title>
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 16px/1.6 system-ui, sans-serif; color: #172033; }
+    fieldset { margin: 20px 0; padding: 16px; border: 1px solid #ccd3df; border-radius: 10px; }
+    label { display: block; margin: 10px 0; }
+    input { padding: 8px; min-width: 220px; }
+    button { padding: 9px 16px; margin-right: 8px; cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .55; }
+    #status { padding: 12px; background: #f2f4f8; border-radius: 8px; }
+    #log { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 14px; }
+    .note { color: #536078; }
+  </style>
+</head>
+<body>
+  <h1>重复提交：浏览器证据练习</h1>
+  <p class="note">本页面仅在本机模拟请求，不访问网络、不写入外部数据。快速双击提交，对比两种模式。</p>
+  <fieldset>
+    <legend>选择实现模式</legend>
+    <label><input type="radio" name="mode" value="buggy" checked /> 缺陷模式：提交期间仍可点击</label>
+    <label><input type="radio" name="mode" value="fixed" /> 修复模式：提交期间禁用按钮</label>
+  </fieldset>
+  <form id="order-form">
+    <label>测试商品 <input name="sku" value="demo-1" required /></label>
+    <button id="submit" type="submit">提交订单</button>
+    <button id="reset" type="button">重置记录</button>
+  </form>
+  <p id="status" role="status" aria-live="polite">等待操作</p>
+  <h2>模拟网络与状态日志</h2>
+  <div id="log">请求次数：0</div>
+  <script>
+    const form = document.querySelector('#order-form')
+    const button = document.querySelector('#submit')
+    const status = document.querySelector('#status')
+    const log = document.querySelector('#log')
+    const reset = document.querySelector('#reset')
+    let requests = 0
+    let sequence = 0
+
+    function selectedMode() {
+      return document.querySelector('input[name="mode"]:checked').value
+    }
+
+    function render(message) {
+      status.textContent = message
+      log.textContent = `请求次数：${requests}\n${log.textContent.split('\n').slice(1).join('\n')}`.trim()
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const mode = selectedMode()
+      if (mode === 'fixed') button.disabled = true
+      requests += 1
+      sequence += 1
+      const id = sequence
+      render(`请求 #${id} 进行中（${mode}）`)
+      log.textContent += `\n请求 #${id}：POST /api/orders（模拟）`
+      setTimeout(() => {
+        render(`请求 #${id} 已完成；当前模式 ${mode}`)
+        log.textContent += `\n请求 #${id}：201 Created（模拟）`
+        if (mode === 'fixed') button.disabled = false
+      }, 800)
+    })
+
+    reset.addEventListener('click', () => {
+      requests = 0
+      sequence = 0
+      button.disabled = false
+      status.textContent = '等待操作'
+      log.textContent = '请求次数：0'
+    })
+  </script>
+</body>
+</html>
